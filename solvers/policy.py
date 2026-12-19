@@ -38,7 +38,7 @@ class PolicyIterationSolver(BaseRLSolver):
         """Build a random *valid* policy.
 
         Non-terminal states get a uniformly random action from
-        ``possible_actions`` (so wall-facing moves are never chosen); terminal
+        `` possible_actions`` (all four moves, including into walls); terminal
         states (R1, R2) always get "Exit".
         """
         policy: Policy = {}

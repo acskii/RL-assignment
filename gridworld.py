@@ -84,13 +84,7 @@ class GridWorld:
         if self.is_terminal(state):
             return ["Exit"]
 
-        valid: List[str] = []
-        for action in self.ACTIONS:
-            dr, dc = self.DELTAS[action]
-            candidate = (state[0] + dr, state[1] + dc)
-            if self._is_within_bounds(candidate):
-                valid.append(action)
-        return valid
+        return list(self.ACTIONS)
 
     def transition_distribution(self, state: Coord, action: str) -> List[Tuple[float, Coord, float]]:
         # Compute (probability, next_state, reward) transitions for a state and action.
